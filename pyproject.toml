@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noor"
+version = "1.0.0"
+description = "Open-source Python implementation of the image-computable midget retinal ganglion cell (mRGC) model (Cottaris, Wandell & Brainard 2025)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Shahzan" },
+]
+keywords = ["vision", "retina", "neuroscience", "computational-modeling", "mrgc", "cone-mosaic", "isetbio"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+    "matplotlib>=3.4",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/abdullashahzan/noor"
+"Paper (bioRxiv)" = "https://doi.org/10.1101/2025.10.20.683437"
+
+[tool.setuptools]
+packages = ["noor"]

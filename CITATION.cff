@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use Noor in your research, please cite the model paper and this software."
+title: "Noor"
+abstract: >-
+  Open-source Python implementation of the image-computable midget retinal
+  ganglion cell (mRGC) model: cone mosaic, RF center/surround connectivity,
+  physiological optics, and response (vSTF/CSF) computation.
+authors:
+  - family-names: Shahzan
+    given-names: Abdulla
+    orcid: ""
+date-released: "2026-08-16"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/abdullashahzan/noor"
+keywords:
+  - computational vision
+  - retina
+  - midget RGC
+  - cone mosaic
+  - spatial contrast sensitivity
+preferred-citation:
+  type: preprint
+  title: >-
+    An image-computable model of the human retina that can be used to
+    simulate the encoding of natural scenes
+  authors:
+    - family-names: Cottaris
+      given-names: Nicolas P.
+    - family-names: Wandell
+      given-names: Brian A.
+    - family-names: Brainard
+      given-names: David H.
+  year: 2025
+  doi: 10.1101/2025.10.20.683437
+  url: "https://doi.org/10.1101/2025.10.20.683437"
