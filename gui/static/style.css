@@ -1,0 +1,112 @@
+:root {
+  --bg: #0e1116;
+  --panel: #161b22;
+  --panel2: #1c232c;
+  --border: #2c3440;
+  --text: #d7dee6;
+  --muted: #8b98a5;
+  --accent: #4fb3ff;
+  --accent2: #7b5cff;
+  --good: #3fb96f;
+  --warn: #e2a93b;
+  --bad: #e05b5b;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { font-size: 28px; }
+h1 { margin: 0; font-size: 20px; letter-spacing: .5px; }
+.sub { margin: 0; color: var(--muted); font-size: 12px; }
+.head-status { display: flex; gap: 8px; align-items: center; }
+
+.chip {
+  padding: 4px 10px; border-radius: 20px; font-size: 12px;
+  background: var(--panel2); border: 1px solid var(--border); color: var(--muted);
+}
+.chip-idle { border-color: var(--muted); }
+.chip-building { border-color: var(--warn); color: var(--warn); }
+.chip-ready { border-color: var(--good); color: var(--good); }
+.chip-error { border-color: var(--bad); color: var(--bad); }
+
+.layout {
+  display: grid; grid-template-columns: 320px 1fr; gap: 16px;
+  padding: 16px 20px; max-width: 1500px; margin: 0 auto;
+}
+
+.panel {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+}
+.controls h2 { margin-top: 0; font-size: 15px; }
+.controls { align-self: start; position: sticky; top: 12px; }
+
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+select, input[type="number"], input[type="text"] {
+  width: 100%; padding: 7px 9px; background: var(--panel2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 7px; font-size: 13px;
+}
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.radio-row { display: flex; gap: 14px; margin-bottom: 8px; font-size: 13px; }
+
+button {
+  cursor: pointer; border-radius: 8px; border: 1px solid var(--border);
+  padding: 10px 12px; font-size: 14px; background: var(--panel2); color: var(--text);
+}
+button:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary {
+  width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; color: #081018; font-weight: 700; margin-top: 4px;
+}
+.export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+.build-status { margin-top: 12px; font-size: 12px; color: var(--muted); min-height: 18px; }
+.build-status.error { color: var(--bad); }
+.build-status.working { color: var(--warn); }
+
+.results { min-height: 300px; }
+.summary {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; margin-bottom: 14px; font-size: 12.5px;
+}
+.summary.hidden, .hidden { display: none; }
+.summary table { width: 100%; border-collapse: collapse; }
+.summary td { padding: 3px 8px; }
+.summary td:first-child { color: var(--muted); width: 42%; }
+
+.fig-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+figure { margin: 0; background: var(--panel2); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden; }
+figure img { width: 100%; display: block; }
+figcaption { padding: 7px 10px; font-size: 12px; color: var(--muted); }
+
+.electrode-panel {
+  margin-top: 16px; background: var(--panel2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px; max-height: 340px; overflow: auto;
+}
+.electrode-panel h3 { margin: 0 0 8px; font-size: 14px; }
+.mono { font: 12px/1.5 var(--mono); white-space: pre-wrap; color: var(--text); margin: 0; }
+
+footer {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 14px 20px; color: var(--muted); font-size: 12px; flex-wrap: wrap;
+}
+.error { color: var(--bad); max-width: 60vw; overflow-wrap: anywhere; }

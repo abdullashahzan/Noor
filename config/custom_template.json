@@ -1,0 +1,77 @@
+{
+  "name": "custom-template",
+  "n_electrodes": 16,
+  "geometry": "grid",
+  "pitch_um": 200.0,
+  "positions_um": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      200.0,
+      0.0
+    ],
+    [
+      400.0,
+      0.0
+    ],
+    [
+      600.0,
+      0.0
+    ],
+    [
+      0.0,
+      200.0
+    ],
+    [
+      200.0,
+      200.0
+    ],
+    [
+      400.0,
+      200.0
+    ],
+    [
+      600.0,
+      200.0
+    ],
+    [
+      0.0,
+      400.0
+    ],
+    [
+      200.0,
+      400.0
+    ],
+    [
+      400.0,
+      400.0
+    ],
+    [
+      600.0,
+      400.0
+    ],
+    [
+      0.0,
+      600.0
+    ],
+    [
+      200.0,
+      600.0
+    ],
+    [
+      400.0,
+      600.0
+    ],
+    [
+      600.0,
+      600.0
+    ]
+  ],
+  "max_current_uA": 200.0,
+  "min_current_uA": 1.0,
+  "pulse_width_us": 200.0,
+  "inter_phase_gap_us": 40.0,
+  "comment": "Edit this file: geometry one of grid|hex|custom, positions_um are (n,2) um."
+}

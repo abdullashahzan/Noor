@@ -61,6 +61,18 @@ csf = noor.csf_from_vstf(vstf, omega)
 That's it. You now have a complete, anatomically-grounded model of early human
 vision running on your laptop.
 
+### 🖥️ Stage 6 — Run the visual-prosthesis dashboard (GUI)
+
+```bash
+python examples/gui_launch.py --host 127.0.0.1 --port 8777
+```
+
+Open `http://127.0.0.1:8777/` for a full interactive dashboard: input image,
+cone mosaic, cone excitation, mRGC response, spike trains, and the electrode
+current map **side-by-side**, with live parameter tuning and JSON/CSV export.
+Fully zero-dependency (stdlib + matplotlib), so it runs on a headless ARM box.
+See [`docs/API.md`](docs/API.md) for the full API and configuration.
+
 ---
 
 ## What can I do with Noor?
@@ -166,7 +178,15 @@ noor/
 │   ├── surround.py          # stage 3: surround connectivity (Eq. B10–B12)
 │   ├── optics.py            # physiological optics (OTF, chromatic aberration)
 │   ├── rgc.py               # responses (Eq. 4–5), vSTF, CSF, build_mosaic
+│   ├── pipeline.py          # VisualProsthesisPipeline (camera→electrode)
+│   │                        #   + spike & electrode stages
 │   └── __init__.py          # public API
+├── config/                  # electrode-array JSON presets (prima/orion/cortivis)
+├── gui/                     # Stage 6 web dashboard (stdlib http.server)
+│   ├── app.py               #   HTTP API + figure renderers
+│   └── static/              #   index.html / style.css / app.js
+├── examples/                # runnable example scripts
+│   └── gui_launch.py        #   launch the dashboard
 ├── validation/              # the 4 paper-figure gates
 │   ├── run_all.py           # run everything
 │   ├── fig3_convergence.py

@@ -72,7 +72,13 @@ class MRGCMosaic:
         cone_contrast : (n_lm,) or (n_lm, n_t) array of Cstim values
         Returns (n_cells,) or (n_cells, n_t).
         """
-        cc = np.atleast_2d(cone_contrast)
+        cc = np.asarray(cone_contrast, dtype=float)
+        # matmul needs shape (n_lm, n_t); a 1-D input of length n_lm must be
+        # column-shaped (n_lm, 1), but np.atleast_2d would give (1, n_lm).
+        if cc.ndim == 1:
+            cc = cc[:, None]
+        else:
+            cc = cc.reshape(cc.shape[0], -1)
         wc_sum = np.abs(self.Wcenter).sum(axis=1, keepdims=True)
         wc_sum[wc_sum == 0] = 1.0
         center_resp = self.Wcenter @ cc

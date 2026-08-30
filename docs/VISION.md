@@ -96,13 +96,18 @@ The end user (a blind patient with a cortical implant) sees what the camera sees
   - Temporal pattern (rate coding, temporal coding)
 - **Hardware abstraction**: output format configurable for different implant architectures
 
-### Stage 6: GUI / Dashboard (NEW — Act 3)
-- **Real-time pipeline visualization** (every stage's output)
-- **Electrode array map** (heat map of activation, clickable for per-electrode details)
-- **Camera feed** → **retinal image** → **mRGC response** → **electrode signal** side-by-side
-- **Parameter tuning** (eccentricity, electrode density, stimulation intensity)
-- **Export** (stimulation patterns as JSON/CSV for implant firmware)
-- **Validation mode** (compare encoder output against known visual cortex responses)
+### Stage 6: GUI / Dashboard (NEW — Act 3) — ✅ DONE (v1.1.0)
+- **Real-time pipeline visualization** (every stage's output) ✅
+- **Electrode array map** (heat map of activation, clickable for per-electrode details) ✅
+- **Camera feed** → **retinal image** → **mRGC response** → **electrode signal** side-by-side ✅
+- **Parameter tuning** (eccentricity, electrode array, fidelity/fast-preview, stimulation intensity) ✅
+- **Export** (stimulation patterns as JSON/CSV for implant firmware) ✅
+- **Validation mode** (compare encoder output against known visual cortex responses) 🔜 (next)
+
+**Delivered:** zero-dependency web dashboard (`gui/`, stdlib `http.server` + matplotlib
+Agg). Launch: `python examples/gui_launch.py --host 127.0.0.1 --port 8777`. Routes /
+config: [`docs/API.md`](API.md). Default config = 1.2°×1.2° @ 8° ecc, PRIMA array,
+fast preview (41 active electrodes, ~20 s warm build).
 
 ---
 
@@ -169,23 +174,24 @@ noor/
 │   ├── stim.py              # stage 5: stimulation patterns (NEW)
 │   ├── cortex.py            # stage 4/5: cortical signal model (NEW)
 │   └── pipeline.py          # full pipeline orchestrator (NEW)
-├── gui/                     # GUI application (NEW)
-│   ├── app.py               # main application
-│   ├── views/               # pipeline visualization panels
-│   ├── widgets/             # reusable components
-│   └── assets/              # icons, styles
+├── gui/                     # Stage 6 web dashboard (NEW) — stdlib http.server
+│   ├── app.py               # HTTP API + figure renderers + PipelineManager
+│   ├── __init__.py          # package init (importable by launcher)
+│   └── static/              # frontend (index.html, style.css, app.js)
 ├── validation/              # existing + new gates
-├── config/                  # electrode array configs
+├── config/                  # electrode array configs (generated from PRESETS)
 │   ├── default.json
-│   ├── prima_378.json
+│   ├── prima.json
+│   ├── orion.json
+│   ├── cortivis.json
 │   └── custom_template.json
 ├── docs/
 │   ├── MODEL.md
 │   ├── VISION.md            # this file
-│   ├── API.md
+│   ├── API.md              # Stage 6 dashboard + library API reference
 │   └── TUTORIALS.md
 └── examples/
     ├── camera_to_cortex.py
     ├── electrode_demo.py
-    └── gui_launch.py
+    └── gui_launch.py       # launch the dashboard (thin wrapper)
 ```

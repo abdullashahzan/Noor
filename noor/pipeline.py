@@ -115,12 +115,20 @@ class VisualProsthesisPipeline:
         mm_per_deg: float = 0.3,
         phi: float = P.PHI_DEFAULT,
         seed: int = P.SEED,
+        do_stage3: bool = True,
     ):
+        """do_stage3: run the surround-optimization stage (stage 3C).
+
+        Disabling it (``do_stage3=False``) builds only the center-connectivity
+        mosaic far faster -- useful for an interactive preview where the
+        surround's spatial-frequency shaping is not required.
+        """
         self.extent_deg = extent_deg
         self.center_deg = center_deg
         self.mm_per_deg = mm_per_deg
         self.phi = phi
         self.seed = seed
+        self.do_stage3 = do_stage3
 
         # resolve electrode array
         if isinstance(array, str):
@@ -140,6 +148,7 @@ class VisualProsthesisPipeline:
         # build the mRGC mosaic (stages 1-3)
         self.mosaic = build_mosaic(
             extent_deg, center_deg, phi=phi, seed=seed,
+            do_stage3=do_stage3,
         )
 
         # build the electrode mapping (static — depends only on geometry)
@@ -229,7 +238,10 @@ class VisualProsthesisPipeline:
         result.cone_contrast = cone_contrast
 
         # --- Stage 3: mRGC response ---
-        mrgc_resp = self.mosaic.response(cone_contrast)
+        # response() operates on the L/M cone subset ordered by cone_idx
+        # (the Wcenter columns); slice the all-cone contrast to match.
+        lm_idx = self.mosaic.center_conn["cone_idx"]
+        mrgc_resp = self.mosaic.response(cone_contrast[lm_idx])
         result.mrgc_response = mrgc_resp
 
         # --- Stage 4: spike generation ---
@@ -277,8 +289,9 @@ class VisualProsthesisPipeline:
         bkgnd = np.ones_like(cone_exc) * cone_exc.mean()
         cone_contrast = cone_contrast_from_image(
             self.mosaic.cone_mosaic, cone_exc, bkgnd)
-
-        return self.mosaic.response(cone_contrast)
+        # slice to the L/M cone subset ordered by cone_idx (matches Wcenter)
+        return self.mosaic.response(
+            cone_contrast[self.mosaic.center_conn["cone_idx"]])
 
     # --- internal helpers ---------------------------------------------------
 
