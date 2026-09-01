@@ -325,7 +325,11 @@ def render_result(vp, res, image, show_type_color=True) -> dict:
 # ---------------------------------------------------------------------------
 
 def export_stim(vp, res, fmt: str) -> str:
-    """Export stimulation patterns to the downloads dir; returns filename."""
+    """Export stimulation patterns to the downloads dir; returns filename.
+
+    Old export files are pruned so the downloads dir stays small (keeps the
+    most recent 40 files across formats).
+    """
     fname = f"stim_{int(time.time())}.{fmt}"
     path = os.path.join(DOWNLOAD_DIR, fname)
     if fmt == "json":
@@ -335,7 +339,26 @@ def export_stim(vp, res, fmt: str) -> str:
     else:
         raise ValueError(f"unknown format {fmt}")
     RESULTS.register_export(fname, path)
+    _prune_downloads(keep=40)
     return fname
+
+
+def _prune_downloads(keep: int = 40):
+    """Delete the oldest exported stim_* files beyond `keep`."""
+    try:
+        files = sorted(
+            (f for f in os.listdir(DOWNLOAD_DIR) if f.startswith("stim_")),
+            key=lambda f: os.path.getmtime(os.path.join(DOWNLOAD_DIR, f)),
+            reverse=True,
+        )
+        for f in files[keep:]:
+            try:
+                os.remove(os.path.join(DOWNLOAD_DIR, f))
+                RESULTS.exported.pop(f, None)
+            except OSError:
+                pass
+    except OSError:
+        pass
 
 
 # ---------------------------------------------------------------------------

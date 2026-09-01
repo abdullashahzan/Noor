@@ -161,6 +161,8 @@
     const s = res.summary;
     const elec = res.electrodes;
     const active = elec.filter(e => e.current_uA > 0).length;
+    const mapped = (s.mapping && s.mapping.electrodes_with_cells != null)
+      ? s.mapping.electrodes_with_cells : elec.length;
     $("summary").innerHTML =
       "<table>" +
       row("Mosaic cells", s.mosaic.n_cells) +
@@ -170,7 +172,7 @@
       row("Array", s.array.name + " (" + s.array.n_electrodes + " el)") +
       row("Mapping", s.mapping.method + " · coverage " +
           Math.round(100 * (s.mapping.mapping_coverage || 0)) + "%") +
-      row("Active electrodes", active + " / " + elec.length) +
+      row("Active electrodes", active + " / " + mapped + " mapped") +
       row("Peak current", res.current_peak_uA.toFixed(1) + " µA") +
       row("Spike cells", s.spikes.n_cells) +
       row("Run time", s.run_time_s + " s") +
